@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment files (contain secrets — configure after clone)
+.env
+api/.env
+
+# Build artifacts (grab prebuilt zips from Releases instead)
+api/dist/
+ui/dist/
+
+# Database & runtime data
+api/data/
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Secrets / certs generated at runtime
+*.key
+*.pem
+acme-account.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

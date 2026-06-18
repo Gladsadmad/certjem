@@ -1,0 +1,14 @@
+{
+  "name": "certjem",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["api", "ui"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=api\" \"npm run dev --workspace=ui\"",
+    "build": "npm run build --workspace=api && npm run build --workspace=ui",
+    "start": "npm run start --workspace=api"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

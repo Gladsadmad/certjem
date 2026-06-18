@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-slate-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-600; }
+}
+
+@layer components {
+  .card {
+    @apply bg-slate-900 border border-slate-800 rounded-xl;
+  }
+  .btn-primary {
+    @apply bg-gem-600 hover:bg-gem-500 text-white font-medium px-4 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium px-4 py-2 rounded-lg border border-slate-700 transition-colors;
+  }
+  .btn-danger {
+    @apply bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-600/30 font-medium px-4 py-2 rounded-lg transition-colors;
+  }
+  .input {
+    @apply bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-gem-500 focus:border-transparent transition-all w-full;
+  }
+  .label {
+    @apply block text-sm font-medium text-slate-400 mb-1;
+  }
+  .badge-valid {
+    @apply inline-flex items-center gap-1 bg-emerald-500/15 text-emerald-400 text-xs font-medium px-2 py-0.5 rounded-full border border-emerald-500/20;
+  }
+  .badge-expiring {
+    @apply inline-flex items-center gap-1 bg-amber-500/15 text-amber-400 text-xs font-medium px-2 py-0.5 rounded-full border border-amber-500/20;
+  }
+  .badge-expired {
+    @apply inline-flex items-center gap-1 bg-red-500/15 text-red-400 text-xs font-medium px-2 py-0.5 rounded-full border border-red-500/20;
+  }
+  .badge-pending {
+    @apply inline-flex items-center gap-1 bg-slate-500/15 text-slate-400 text-xs font-medium px-2 py-0.5 rounded-full border border-slate-500/20;
+  }
+  .badge-provisioning {
+    @apply inline-flex items-center gap-1 bg-blue-500/15 text-blue-400 text-xs font-medium px-2 py-0.5 rounded-full border border-blue-500/20;
+  }
+  .badge-error {
+    @apply inline-flex items-center gap-1 bg-red-500/15 text-red-400 text-xs font-medium px-2 py-0.5 rounded-full border border-red-500/20;
+  }
+}

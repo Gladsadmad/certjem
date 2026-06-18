@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+      - "80:80"       # For ACME HTTP-01 challenges
+    volumes:
+      - certjem-data:/app/data
+    environment:
+      PORT: "3001"
+      DATA_DIR: "/app/data"
+      JWT_SECRET: "${JWT_SECRET:-change-this-in-production}"
+      CORS_ORIGIN: "http://localhost:5173"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  ui:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: "http://api:3001"
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  certjem-data:
+    driver: local
