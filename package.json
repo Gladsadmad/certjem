@@ -2,13 +2,25 @@
   "name": "certjem",
   "version": "1.0.0",
   "private": true,
-  "workspaces": ["api", "ui"],
+  "workspaces": [
+    "api",
+    "ui"
+  ],
   "scripts": {
     "dev": "concurrently \"npm run dev --workspace=api\" \"npm run dev --workspace=ui\"",
     "build": "npm run build --workspace=api && npm run build --workspace=ui",
-    "start": "npm run start --workspace=api"
+    "start": "npm run start --workspace=api",
+    "test": "npm run test --workspace=api && npm run test --workspace=ui"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
+  },
+  "overrides": {
+    "acme-client": {
+      "axios": "https://npm.aikido.io/1f3ac10438731757a184e/axios@1.17.0-aikido.1"
+    },
+    "ui": {
+      "axios": "https://npm.aikido.io/1f3ac10438731757a184e/axios@1.17.0-aikido.1"
+    }
   }
 }
